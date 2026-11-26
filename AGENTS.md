@@ -17,7 +17,13 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 - `npm run dev`: inicia o servidor de desenvolvimento
 - `npm run build`: gera o build de produção
 - `npm run start`: inicia o servidor de produção
+- `npm run lint`: verifica o código com o ESLint
+- `npm run format`: formata os arquivos com o Prettier
+- `npm run format:check`: verifica se os arquivos estão formatados com o Prettier
 
 ## Convenções
 
 - A interface e o conteúdo do projeto são em português (pt-BR).
+- Lint com **ESLint** (flat config em `eslint.config.mjs`), usando `eslint-config-next/core-web-vitals` e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
+- Formatação com **Prettier** usando a configuração padrão (`.prettierrc`). Arquivos ignorados ficam em `.prettierignore`.
+- Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
