@@ -26,4 +26,5 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 - A interface e o conteúdo do projeto são em português (pt-BR).
 - Lint com **ESLint** (flat config em `eslint.config.mjs`), usando `eslint-config-next/core-web-vitals` e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
 - Formatação com **Prettier** usando a configuração padrão (`.prettierrc`). Arquivos ignorados ficam em `.prettierignore`.
+- Hook de **pre-commit** com **Husky** (`.husky/pre-commit`) que roda o **lint-staged** (configurado em `package.json`): nos arquivos em stage, o ESLint roda com `--max-warnings=0` (erros e avisos bloqueiam o commit) e o Prettier formata automaticamente. O hook é instalado pelo script `prepare` ao rodar `npm install`.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
