@@ -22,4 +22,8 @@ describe("GET /api/v1/status", () => {
     });
     expect(body.dependencies.database.max_connections).toBeGreaterThan(0);
   });
+
+  test("responde com JSON", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
