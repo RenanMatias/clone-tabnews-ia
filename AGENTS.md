@@ -11,13 +11,17 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 - **Next.js 16** usando o App Router (pasta `app/`)
 - **React 19**
 - JavaScript (sem TypeScript)
+- **PostgreSQL 19** rodando no Docker, acessado pelo driver `pg` (`infra/database.js`)
 
 ## Comandos
 
 - `npm run dev`: inicia o servidor de desenvolvimento
 - `npm run build`: gera o build de produção
 - `npm run start`: inicia o servidor de produção
-- `npm test`: gera o build, sobe o servidor de produção na porta 3100, roda os testes do Vitest (`tests/`) e desliga o servidor no fim
+- `npm run services:up`: sobe o Postgres local no Docker (`infra/compose.yaml`), com as credenciais do `.env.development`
+- `npm run services:stop`: para o container do Postgres, mantendo os dados
+- `npm run services:down`: remove o container do Postgres
+- `npm test`: sobe o Postgres, gera o build, sobe o servidor de produção na porta 3100 (com as variáveis do `.env.development`), roda os testes do Vitest (`tests/`) e desliga o servidor no fim
 - `npm run lint`: verifica o código com o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica se os arquivos estão formatados com o Prettier
@@ -25,7 +29,13 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 ## Convenções
 
 - A interface e o conteúdo do projeto são em português (pt-BR).
-- Lint com **ESLint** (flat config em `eslint.config.mjs`), usando `eslint-config-next/core-web-vitals` e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
+- Lint com **ESLint** (flat config em `eslint.config.mjs`), usando `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só nos arquivos `tests/**/*.test.js`) e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
 - Formatação com **Prettier** usando a configuração padrão (`.prettierrc`). Arquivos ignorados ficam em `.prettierignore`.
 - Hook de **pre-commit** com **Husky** (`.husky/pre-commit`) que roda o **lint-staged** (configurado em `package.json`): nos arquivos em stage, o ESLint roda com `--max-warnings=0` (erros e avisos bloqueiam o commit) e o Prettier formata automaticamente. O hook é instalado pelo script `prepare` ao rodar `npm install`.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
+
+## Testes
+
+- **Toda rota precisa de um teste E2E** em `tests/integration/`, espelhando o caminho da rota (por exemplo, `GET /api/v1/status` fica em `tests/integration/api/v1/status/get.test.js`).
+- O teste E2E faz requisições HTTP de verdade ao servidor que sobe no `tests/global-setup.js` (use `inject("baseUrl")`) e, quando a rota usa o banco, acessa o Postgres de verdade. Não use mocks do servidor nem do banco.
+- Uma rota só está pronta quando o teste dela passa no `npm test`.
