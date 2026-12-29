@@ -2,6 +2,7 @@ import database from "../../../../infra/database.js";
 
 export async function GET() {
   const updatedAt = new Date().toISOString();
+  const unusedVariable = "erro proposital para validar o CI";
 
   const versionResult = await database.query("SHOW server_version;");
   const maxConnectionsResult = await database.query("SHOW max_connections;");

@@ -1,4 +1,6 @@
-import { describe, expect, inject, test } from "vitest";
+import { describe, expect, inject, test, vi } from "vitest";
+
+vi.mock("../../../../../infra/database.js");
 
 const baseUrl = inject("baseUrl");
 
@@ -21,5 +23,13 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
     expect(body.dependencies.database.max_connections).toBeGreaterThan(0);
+  });
+
+  test("tem um expect que nunca é executado", () => {
+    const items = [];
+
+    items.forEach((item) => {
+      expect(item).toBeDefined();
+    });
   });
 });
