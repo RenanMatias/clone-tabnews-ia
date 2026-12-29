@@ -30,7 +30,7 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 ## Convenções
 
 - A interface e o conteúdo do projeto são em português (pt-BR).
-- Lint com **ESLint** (flat config em `eslint.config.mjs`), usando `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só nos arquivos `tests/**/*.test.js`) e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
+- Lint com **ESLint** (flat config em `eslint.config.mjs`), usando as regras recomendadas do JavaScript (`@eslint/js`), `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só nos arquivos `tests/**/*.test.js`) e `eslint-config-prettier` para desativar regras que conflitam com o Prettier.
 - Formatação com **Prettier** usando a configuração padrão (`.prettierrc`). Arquivos ignorados ficam em `.prettierignore`.
 - Hook de **pre-commit** com **Husky** (`.husky/pre-commit`) que roda o **lint-staged** (configurado em `package.json`): nos arquivos em stage, o ESLint roda com `--max-warnings=0` (erros e avisos bloqueiam o commit) e o Prettier formata automaticamente. O hook é instalado pelo script `prepare` ao rodar `npm install`.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
@@ -38,7 +38,8 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 ## Testes
 
 - **Toda rota precisa de um teste E2E** em `tests/integration/`, espelhando o caminho da rota (por exemplo, `GET /api/v1/status` fica em `tests/integration/api/v1/status/get.test.js`).
-- O teste E2E faz requisições HTTP de verdade ao servidor que sobe no `tests/global-setup.js` (use `inject("baseUrl")`) e, quando a rota usa o banco, acessa o Postgres de verdade. Não use mocks do servidor nem do banco.
+- O teste E2E faz requisições HTTP de verdade ao servidor que sobe no `tests/global-setup.js` (use `inject("baseUrl")`) e, quando a rota usa o banco, acessa o Postgres de verdade. Não use mocks do servidor nem do banco: o ESLint bloqueia os métodos do `vi` que criam mocks, spies ou stubs (`vi.mock`, `vi.fn`, `vi.spyOn`, `vi.stubGlobal` etc.).
+- Todo teste precisa executar pelo menos um `expect`: o Vitest roda com `expect.requireAssertions` e falha o teste que termina sem nenhuma asserção (por exemplo, um `expect` que nunca é executado).
 - Uma rota só está pronta quando o teste dela passa no `npm test`.
 
 ## Fluxo de trabalho com Git
