@@ -39,3 +39,28 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 - **Toda rota precisa de um teste E2E** em `tests/integration/`, espelhando o caminho da rota (por exemplo, `GET /api/v1/status` fica em `tests/integration/api/v1/status/get.test.js`).
 - O teste E2E faz requisições HTTP de verdade ao servidor que sobe no `tests/global-setup.js` (use `inject("baseUrl")`) e, quando a rota usa o banco, acessa o Postgres de verdade. Não use mocks do servidor nem do banco.
 - Uma rota só está pronta quando o teste dela passa no `npm test`.
+
+## Fluxo de trabalho com Git
+
+Siga o **GitHub Flow**: a `main` fica sempre estável e não recebe commits diretos. Toda alteração é feita em uma branch própria e entra na `main` por um Pull Request.
+
+1. Crie a branch sempre a partir da `main` atualizada, com um nome curto e descritivo (por exemplo, `feat/status-route`):
+
+   ```sh
+   git switch main
+   git pull
+   git switch -c <branch>
+   ```
+
+2. Faça os commits na branch, envie a branch para o GitHub (`git push -u origin <branch>`) e abra um Pull Request para a `main`.
+
+3. Só faça o merge depois que o CI passar.
+
+4. Depois do merge, apague a branch local e a remota:
+
+   ```sh
+   git switch main
+   git pull
+   git branch -d <branch>
+   git push origin --delete <branch>
+   ```
