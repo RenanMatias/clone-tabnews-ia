@@ -8,6 +8,7 @@ O TabNews é uma comunidade brasileira de tecnologia onde as pessoas publicam co
 
 ## Stack
 
+- **Node.js 26**, fixado no `engines` do `package.json` (o CI lê a versão de lá) e no `.nvmrc`
 - **Next.js 16** usando o App Router (pasta `app/`)
 - **React 19**
 - JavaScript (sem TypeScript)
